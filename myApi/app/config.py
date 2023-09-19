@@ -1,0 +1,3 @@
+SQLALCHEMY_DATABASE_URI = "mysql://<USER>:<PASSWORD>@<ADDRESS>/<DATABASE>"
+SQLALCHEMY_TRACK_MODIFICATIONS = False
+SECRET_KEY = "secret123"  # Utilisé pour signer les tokens JWT
