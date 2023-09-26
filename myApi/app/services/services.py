@@ -183,7 +183,7 @@ class all_users(Resource):
         page_data = users[start_index:end_index]
         data_length = len(page_data)
         if not data_length:
-            return {"message": "Bad Request", "code": 10001, "data": []}, 400
+            return {"message": "No Data", "data": []}, 200
 
         user_schema = UserSchema(many=True)
         data = user_schema.dump(page_data)
