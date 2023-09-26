@@ -160,7 +160,7 @@ class ResetPassword(Resource):
 
 class all_users(Resource):
     def get(self):
-        data = request.json
+        data = request.args
         if not data:
             return error.INVALID_INPUT_422
 
@@ -172,9 +172,9 @@ class all_users(Resource):
         )
         total_users = len(users)
 
-        page_size = data["perPage"]
+        page_size = int(data["perPage"])
         total_pages = (total_users + page_size - 1) // page_size
-        page_number = data["page"]
+        page_number = int(data["page"])
         if page_number == 0 or page_number > total_pages:
             return {"message": "Bad Request", "code": 10001, "data": []}, 400
 

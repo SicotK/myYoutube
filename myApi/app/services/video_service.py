@@ -97,15 +97,15 @@ class Video_by_id(Resource):
 
 class all_videos(Resource):
     def get(self):
-        data = request.json
+        data = request.args
         if not data:
             return error.INVALID_INPUT_422
 
         name = data["name"]
         user = data["user"]
-        duration = data["duration"]
+        duration = int(data["duration"])
 
-        if isinstance(user, int):
+        if user.isnumeric():
             videos = (
                 Videos.query.filter(
                     Videos.name.like("%" + name + "%"),
@@ -129,9 +129,9 @@ class all_videos(Resource):
 
         total_videos = len(videos)
 
-        page_size = data["perPage"]
+        page_size = int(data["perPage"])
         total_pages = (total_videos + page_size - 1) // page_size
-        page_number = data["page"]
+        page_number = int(data["page"])
         if page_number == 0 or page_number > total_pages:
             return {"message": "Bad Request", "code": 10001, "data": []}, 400
 
@@ -153,7 +153,7 @@ class all_videos(Resource):
 
 class all_videos_by_userId(Resource):
     def get(self, user_id):
-        data = request.json
+        data = request.args
         if not data:
             return error.INVALID_INPUT_422
 
@@ -165,9 +165,9 @@ class all_videos_by_userId(Resource):
 
         total_videos = len(videos)
 
-        page_size = data["perPage"]
+        page_size = int(data["perPage"])
         total_pages = (total_videos + page_size - 1) // page_size
-        page_number = data["page"]
+        page_number = int(data["page"])
         if page_number == 0 or page_number > total_pages:
             return {"message": "Bad Request", "code": 10001, "data": []}, 400
 
