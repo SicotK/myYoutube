@@ -5,7 +5,7 @@
                 <li><NuxtLink to="/">myYoutube</NuxtLink></li>
                 <ul>
                     <li><NuxtLink to="/">Home</NuxtLink></li>
-                    <li><NuxtLink to="/user">Profile</NuxtLink></li>
+                    <li><NuxtLink to="/users">List of user</NuxtLink></li>
                     <li><NuxtLink to="/user/video">Video</NuxtLink></li>
                 </ul>
             </nav>
