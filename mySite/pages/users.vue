@@ -17,27 +17,4 @@
     })
     console.log(users.value)
     console.log(error)
-
-// {
-//     "pseudo": "Test",
-//     "page": 1,
-//     "perPage": 1
-// }
-
-    // {
-    //     "message": "OK",
-    //     "data": [
-    //         {
-    //             "id": 1,
-    //             "username": "test1",
-    //             "email": "test1@gmail.com",
-    //             "pseudo": "Test 1",
-    //             "created_at": "2023-09-26T14:36:01"
-    //         }
-    //     ],
-    //     "pager": {
-    //         "current": 1,
-    //         "total": 1
-    //     }
-    // }
 </script>
